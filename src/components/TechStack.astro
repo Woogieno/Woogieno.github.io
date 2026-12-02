@@ -1,0 +1,45 @@
+---
+import {
+  siApacheairflow, siFfmpeg, siLinux, siMongodb, siNodedotjs, siNuxt,
+  siPostgresql, siPython, siReact, siRedis, siSequelize, type SimpleIcon,
+} from 'simple-icons';
+
+interface Props {
+  stack: string;
+}
+
+// simple-icons에 공식 로고가 없는 기술(AWS, BullMQ, pgvector 등)은 이름만 보여 준다.
+const icons: Record<string, SimpleIcon> = {
+  Airflow: siApacheairflow,
+  FFmpeg: siFfmpeg,
+  Linux: siLinux,
+  MongoDB: siMongodb,
+  'Node.js': siNodedotjs,
+  Nuxt: siNuxt,
+  PostgreSQL: siPostgresql,
+  Python: siPython,
+  'React Native': siReact,
+  Redis: siRedis,
+  Sequelize: siSequelize,
+};
+// 밝은 배경에서 잘 보이지 않는 브랜드 색은 글자색으로 바꾼다.
+const faint = new Set(['Linux', 'Nuxt', 'React Native']);
+---
+
+<ul class="stack">
+  {
+    Astro.props.stack.split(' · ').map((name) => {
+      const icon = icons[name];
+      return (
+        <li class="tech">
+          {icon && (
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill={faint.has(name) ? 'currentColor' : `#${icon.hex}`}>
+              <path d={icon.path} />
+            </svg>
+          )}
+          {name}
+        </li>
+      );
+    })
+  }
+</ul>

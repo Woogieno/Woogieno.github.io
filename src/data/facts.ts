@@ -20,7 +20,7 @@ export const site = {
   name: '김진욱',
   role: '데이터 · 백엔드 엔지니어',
   intro:
-    '미완성 서비스를 이어받아 출시까지 완성하고, 운영 중인 DB와 파이프라인의 병목을 측정해 변경 전후 수치로 검증하며 개선합니다.',
+    '기능이 약 20%만 구현된 DeepScan을 이어받아 출시했습니다. 검색을 빠르게 바꾼 뒤에는 재현율이 얼마나 떨어졌는지도 쟀습니다.',
   email: 'nass5858@gmail.com',
   github: 'https://github.com/Woogieno',
 };
@@ -30,7 +30,7 @@ export const results = [
     project: 'deepscan',
     value: `${n.matchBefore} → ${n.matchAfter}`,
     label: '기준 영상 1건 대조 (pgvector HNSW)',
-    condition: `기준 5건 측정. 당시 프레임 해시 ${n.frameRows}, ${n.frameSize}. 근사 검색이며 재현율은 일반 기준 평균 ${n.recallNormal}, 후보 상한에 걸린 60개는 중앙값 ${n.recallCapped}. 과거 데이터 백필에만 적용`,
+    condition: `기준 5건 측정(기준당 60프레임, 합계 17초). 당시 프레임 해시 ${n.frameRows}, ${n.frameSize}. 근사 검색이며 재현율은 일반 기준 평균 ${n.recallNormal}, 후보 상한에 걸린 60개는 중앙값 ${n.recallCapped}. 과거 데이터 백필에만 적용`,
   },
   {
     project: 'migration',
@@ -42,7 +42,7 @@ export const results = [
     project: 'drphishing',
     value: `테이블 ${n.tables}로 통합`,
     label: 'MongoDB → PostgreSQL',
-    condition: `2026.08. 기존 ObjectId와 API 응답 형식 유지, ${n.files} 파일 전환`,
+    condition: `2026.10. 기존 ObjectId와 API 응답 형식 유지, ${n.files} 파일 변경`,
   },
 ];
 
@@ -50,8 +50,8 @@ export const timeline = [
   { when: '2024.08', what: '아크링크 연구소 입사, 마케팅 업무' },
   { when: '2025.11 ~ 2026.01', what: '개발 업무 시작. 닥터피싱 앱 개발 · 출시(이후 계속 업데이트)' },
   { when: '2026.05 ~ 현재', what: 'DeepScan을 이어받아 출시 · 운영' },
-  { when: '2026.08', what: '닥터피싱 백엔드 DB 통합, 구독 검증' },
   { when: '2026.08 ~ 2026.09', what: '웹 플랫폼 AWS → Linux 서버 이관' },
+  { when: '2026.10 ~ 2026.11', what: '닥터피싱 백엔드 DB 통합, 구독 검증' },
 ];
 
 export const contributions = [

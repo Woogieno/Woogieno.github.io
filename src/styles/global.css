@@ -46,10 +46,14 @@ li { margin-bottom: 6px; }
 .results strong { font: 700 19px/1.5 var(--mono); }
 .results p { margin: 2px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
 
-.projects li { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.projects > li { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .projects a { margin-right: 10px; font-size: 18px; font-weight: 700; }
-.projects span, .projects .stack { color: var(--muted); font-size: 14px; }
+.projects span { color: var(--muted); font-size: 14px; }
 .projects p { margin: 4px 0 0; }
+
+.stack { display: flex; flex-wrap: wrap; gap: 6px 8px; list-style: none; margin: 6px 0 0; padding: 0; }
+.stack .tech { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 3px 9px; border: 1px solid var(--line); border-radius: 4px; font: 13px/1.6 var(--mono); }
+.stack svg { width: 16px; height: 16px; flex: none; }
 
 .pairs { display: grid; grid-template-columns: 170px 1fr; gap: 6px 20px; margin: 0; }
 .pairs dt { color: var(--muted); font: 14px/1.9 var(--mono); }
@@ -59,16 +63,31 @@ li { margin-bottom: 6px; }
 table { width: 100%; border-collapse: collapse; font: 13px/1.7 var(--mono); }
 th, td { min-width: 96px; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 
-.flows { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
-.flow { list-style: none; margin: 0; padding: 0; font: 13px/1.7 var(--mono); }
-.flow li { position: relative; margin: 0 0 26px; padding: 10px 14px; border: 1px solid var(--line); }
-.flow li:not(:last-child)::after { content: '↓'; position: absolute; left: 50%; bottom: -25px; color: var(--muted); }
-.flow .risk { border-style: dashed; color: var(--link); }
+article { margin-top: 28px; }
+
+.diagram { margin: 24px 0 28px; }
+.diagram .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px; align-items: start; }
+.diagram svg { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; overflow: visible; font-family: var(--mono); }
+.diagram text { fill: var(--text); font-size: 13px; }
+.diagram .h { font: 700 14px -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+.diagram .s { fill: var(--muted); font-size: 12px; }
+.diagram .big { font-size: 20px; font-weight: 700; }
+.diagram .box { fill: none; stroke: var(--muted); }
+.diagram .hot { stroke: var(--link); stroke-width: 2; }
+.diagram .dim { stroke: var(--line); fill: var(--line); fill-opacity: 0.4; }
+.diagram .dash { stroke-dasharray: 4 4; }
+.diagram .line { stroke: var(--muted); fill: none; }
+.diagram .head { fill: var(--muted); }
+.diagram .on { fill: var(--link); }
+.diagram .off { fill: var(--line); }
+.diagram .miss { fill: none; stroke: var(--muted); }
+.diagram .ring { fill: none; stroke: var(--text); stroke-dasharray: 4 4; }
+.diagram figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.65; }
 
 .next { margin-top: 56px; font: 14px/1.6 var(--mono); }
 
 @media (max-width: 640px) {
-  .results li, .flows { grid-template-columns: 1fr; }
+  .results li, .diagram .panels { grid-template-columns: 1fr; }
   .pairs { grid-template-columns: 1fr; gap: 0; }
   .pairs dd { margin-bottom: 10px; }
 }

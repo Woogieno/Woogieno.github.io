@@ -60,7 +60,7 @@ const html = (project.rendered?.html ?? '')
     mine.length > 0 && (
       <>
         <h2>기여도 (Git 기록 기준)</h2>
-        <ul>{mine.map((c) => (<li>{c.name}: 커밋 {c.commits}, 추가한 줄 {c.lines}{c.note && `. ${c.note}`}</li>))}</ul>
+        <ul>{mine.map((c) => (<li>{c.name}: 커밋 {c.commits}{c.lines && `, 추가한 줄 ${c.lines}`}{c.note && `. ${c.note}`}</li>))}</ul>
         <p class="note">{contributionBasis}</p>
       </>
     )

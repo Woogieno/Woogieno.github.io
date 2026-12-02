@@ -55,12 +55,17 @@ export const cards = [
   {
     project: 'drphishing',
     value: 'Google Play 1만+',
-    note: `다운로드 기준. 앱 · 백엔드 1인 개발, 출시. MongoDB를 PostgreSQL 테이블 ${n.tables}로 통합. 웹(2인 팀)은 Nuxt 4로 전환`,
+    note: `다운로드 기준. 앱 · 백엔드 1인 개발, 출시. MongoDB를 PostgreSQL 테이블 ${n.tables}로 통합`,
   },
   {
     project: 'migration',
     value: '이관 설계 · 배포 준비',
     note: '앱 API를 AWS에서 Linux로 이관. 구현과 실행은 팀원',
+  },
+  {
+    project: 'drphishing-web',
+    value: 'Nuxt 2 → 4 · Express 5 · Node 22',
+    note: '외주로 제작한 서비스를 넘겨받아 유지보수. UI 개편, 보안 패치, 프레임워크 업그레이드',
   },
 ];
 
@@ -68,6 +73,7 @@ export const timeline = [
   { when: '2024.08', what: '아크링크 연구소 입사, 마케팅 업무' },
   { when: '2025.11 ~ 2026.01', what: '개발 업무 시작. 닥터피싱 앱 개발 · 출시(이후 계속 업데이트)' },
   { when: '2026.05 ~ 현재', what: 'DeepScan을 이어받아 출시 · 운영' },
+  { when: '2026.07 · 2026.11', what: '닥터피싱 웹(외주 제작) UI 개편, 보안 패치, 프레임워크 업그레이드' },
   { when: '2026.09', what: '닥터피싱 앱 API AWS → Linux 이관 설계 · 준비' },
   { when: '2026.10 ~ 2026.11', what: '닥터피싱 백엔드 DB 통합, 구독 검증' },
 ];
@@ -81,7 +87,13 @@ export const contributions = [
     note: '2026.05 이후 구간. 이전 약 1,400커밋은 팀원이 만든 기반이고, 전체 기간으로는 46.5%',
   },
   { project: 'drphishing', name: '닥터피싱 앱', commits: '300 / 318 (94.3%)', lines: '99.7%', note: '' },
-  { project: 'drphishing', name: '닥터피싱 웹', commits: '217 / 348 (62.4%)', lines: '89.0%', note: '' },
+  {
+    project: 'drphishing-web',
+    name: '닥터피싱 웹',
+    commits: '215 / 346 (62.1%)',
+    lines: '',
+    note: '외주 인수본을 올린 최초 커밋 2개 제외. 줄 수는 인수본과 문서가 섞여 싣지 않음',
+  },
 ];
 
 export const contributionBasis =

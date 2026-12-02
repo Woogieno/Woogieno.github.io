@@ -20,6 +20,7 @@ const cards = [
   ['deepscan', '약 14분 → 3.5초', '기준 5건 측정'],
   ['drphishing', 'Google Play 1만+', '테이블 11개'],
   ['migration', '이관 설계 · 배포 준비', '구현과 실행은 팀원'],
+  ['drphishing-web', 'Nuxt 2 → 4', '외주로 제작'],
 ];
 
 test('상세에 핵심 결과와 측정 조건이 있다', () => {
@@ -32,7 +33,7 @@ test('상세에 핵심 결과와 측정 조건이 있다', () => {
 test('요약은 프로젝트 카드로 시작하고 카드마다 대표 결과와 조건이 있다', () => {
   const html = read('/');
   const at = cards.map(([slug]) => html.indexOf(`href="/projects/${slug}/"`));
-  assert.ok(at[0] > 0 && at[0] < at[1] && at[1] < at[2] && at[2] < html.indexOf('걸어온 길'), String(at));
+  assert.ok(at.every((v, i) => v > 0 && (i === 0 || at[i - 1] < v)) && at[at.length - 1] < html.indexOf('걸어온 길'), String(at));
   for (const [slug, value, condition] of cards) {
     assert.ok(html.includes(value) && html.includes(condition), slug);
   }

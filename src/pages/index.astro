@@ -39,7 +39,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     <table>
       <thead><tr><th>프로젝트</th><th>내 커밋 / 전체</th><th>추가한 줄</th><th>비고</th></tr></thead>
       <tbody>
-        {contributions.map((c) => (<tr><td>{c.name}</td><td>{c.commits}</td><td>{c.lines}</td><td>{c.note}</td></tr>))}
+        {contributions.map((c) => (<tr><td>{c.name}</td><td>{c.commits}</td><td>{c.lines || '—'}</td><td>{c.note}</td></tr>))}
       </tbody>
     </table>
   </div>

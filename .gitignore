@@ -1,6 +1,9 @@
 # 개인 취업 서류 (이력서·자소서·경력기술서 등) — 커밋 금지
 private/
 .hiring-panel/
+.claude/
+CLAUDE.md
+docs/
 
 *이력서*
 *자소서*

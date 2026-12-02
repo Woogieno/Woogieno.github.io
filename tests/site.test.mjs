@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const pages = ['/', '/projects/deepscan/', '/projects/migration/', '/projects/drphishing/'];
+const pages = ['/', '/projects/deepscan/', '/projects/migration/', '/projects/drphishing/', '/projects/drphishing-web/', '/projects/collab/'];
+const withoutDiagram = ['/projects/drphishing-web/'];
 const file = (path) => new URL(`../dist${path}index.html`, import.meta.url);
 const read = (path) => readFileSync(file(path), 'utf8').replaceAll('&gt;', '>').replaceAll('&#39;', "'");
 
@@ -21,6 +22,7 @@ const cards = [
   ['drphishing', 'Google Play 1만+', '테이블 11개'],
   ['migration', '이관 설계 · 배포 준비', '구현과 실행은 팀원'],
   ['drphishing-web', 'Nuxt 2 → 4', '외주로 제작'],
+  ['collab', '수정 요청 → Claude → PR', '1인 개발 PoC'],
 ];
 
 test('상세에 핵심 결과와 측정 조건이 있다', () => {
@@ -65,7 +67,7 @@ test('내부 링크가 실제 페이지와 위치를 가리킨다', () => {
 });
 
 test('상세 페이지마다 대체 설명이 있는 구조 그림이 있고 치환되지 않은 자리가 없다', () => {
-  for (const page of pages.slice(1)) {
+  for (const page of pages.slice(1).filter((p) => !withoutDiagram.includes(p))) {
     const html = read(page);
     const figures = [...html.matchAll(/<figure class="diagram">(.*?)<\/figure>/gs)];
     assert.ok(figures.length >= 2, `${page} 그림 ${figures.length}개`);

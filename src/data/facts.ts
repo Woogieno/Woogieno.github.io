@@ -3,7 +3,9 @@ export const numbers = {
   matchBefore: '약 14분',
   matchAfter: '3.5초',
   frameRows: '약 2,710만 행',
-  frameSize: '인덱스 포함 48GB',
+  frameRowsNow: '약 4,854만 행',
+  collected30d: '130,585건',
+  frameSize: 'HNSW 인덱스를 만들기 전 기존 인덱스 포함 48GB',
   recallNormal: '97.7%',
   recallCapped: '11.5%',
   recallAll: '93.6%',
@@ -29,7 +31,7 @@ export const results = [
     project: 'deepscan',
     value: `${n.matchBefore} → ${n.matchAfter}`,
     label: '기준 영상 1건 대조 (pgvector HNSW)',
-    condition: `기준 5건 측정(기준당 60프레임, 합계 17초). 당시 프레임 해시 ${n.frameRows}, ${n.frameSize}. 근사 검색이며 재현율은 일반 기준 평균 ${n.recallNormal}, 후보 상한에 걸린 60개는 중앙값 ${n.recallCapped}. 과거 데이터 백필에만 적용`,
+    condition: `기준 5건 측정(기준당 60프레임, 합계 약 17초). 적용 전은 기준 4건 평균(기준당 16프레임)이라 프레임 수가 다릅니다. 당시 프레임 해시 ${n.frameRows}, ${n.frameSize}. 근사 검색이며 재현율은 일반 기준 평균 ${n.recallNormal}, 후보 상한에 걸린 60개는 중앙값 ${n.recallCapped}(정답에서 저정보 수집 행 제외). 과거 데이터 백필에만 적용`,
   },
   {
     project: 'migration',
@@ -50,7 +52,7 @@ export const cards = [
   {
     project: 'deepscan',
     value: `${n.matchBefore} → ${n.matchAfter}`,
-    note: `영상 대조 시간. 기준 5건 측정, 근사 검색(일반 기준 재현율 평균 ${n.recallNormal}), 과거 데이터 백필에 적용`,
+    note: `영상 대조 시간(기준당 16프레임 → 60프레임). 기준 5건 측정, 근사 검색(일반 기준 재현율 평균 ${n.recallNormal}), 과거 데이터 백필에 적용`,
   },
   {
     project: 'drphishing',
@@ -67,6 +69,11 @@ export const cards = [
     value: 'Nuxt 2 → 4 · Express 5 · Node 22',
     note: '외주로 제작한 서비스를 넘겨받아 유지보수. UI 개편, 보안 패치, 프레임워크 업그레이드',
   },
+  {
+    project: 'collab',
+    value: '수정 요청 → Claude → PR',
+    note: '사내 서비스. 레포 권한이 없는 협업자의 수정 요청이 관리자 승인을 거쳐 Claude 작업과 PR로 이어짐. 1인 개발 PoC',
+  },
 ];
 
 export const timeline = [
@@ -76,6 +83,7 @@ export const timeline = [
   { when: '2026.07 · 2026.11', what: '닥터피싱 웹(외주 제작) UI 개편, 보안 패치, 프레임워크 업그레이드' },
   { when: '2026.09', what: '닥터피싱 앱 API AWS → Linux 이관 설계 · 준비' },
   { when: '2026.10 ~ 2026.11', what: '닥터피싱 백엔드 DB 통합, 구독 검증' },
+  { when: '2026.11', what: '사내 협업 관리 앱(수정 요청이 Claude 작업과 PR로 이어짐) 설계 · 개발' },
 ];
 
 export const contributions = [

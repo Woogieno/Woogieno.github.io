@@ -4,8 +4,8 @@ title: 닥터피싱
 summary: 모바일 보안 앱 · 백엔드
 period: 앱 개발 · 출시 2025.11 ~ 2026.01, 이후 업데이트 중 · 백엔드 DB 통합 2026.10 · 구독 검증 2026.11
 team: 앱 · 백엔드 1인 개발
-role: 앱 개발 · 출시, 백엔드 데이터 통합, 구독 검증
-stack: React Native · Node.js · PostgreSQL · MongoDB · Sequelize · AWS
+role: 앱 개발 · 출시, 백엔드 데이터 통합, 구독 검증. 웹(2인 팀)은 Nuxt 4 전환과 배포 자동화
+stack: React Native · Nuxt · Node.js · PostgreSQL · MongoDB · Sequelize · AWS
 link: https://drphishing.com
 ---
 
@@ -34,3 +34,9 @@ link: https://drphishing.com
 | 트랜잭션 · 토큰별 잠금 · 사용자 행 잠금 | 구독 처리의 동시성 경합 처리 |
 
 {{diagram:drphishing-backend}}
+
+## 웹: Nuxt 2에서 Nuxt 4로
+
+- 화면을 새 Nuxt 4 앱으로 옮겨 기존 앱과 나란히 띄운 뒤 운영을 전환했습니다(2026.11). 전환 전에 사이트맵과 RSS가 날짜를 빼고 같은지 비교했습니다.
+- 운영 폴더 밖에서 빌드하고, 임시 포트에서 점검한 뒤 교체하며, 교체 중 실패하면 직전 버전으로 되돌리는 배포 스크립트를 만들었습니다.
+- 서버도 Express 5와 Mongoose 9로 올렸습니다.

@@ -9,7 +9,6 @@ export const numbers = {
   recallAll: '93.6%',
   downtime: '약 83초',
   baselineRows: '31,619행',
-  s3Match: '620/620',
   tables: '11개',
   files: '68개',
 };
@@ -35,8 +34,8 @@ export const results = [
   {
     project: 'migration',
     value: `앱 API 중단 ${n.downtime}`,
-    label: 'AWS → Linux 서버 이관',
-    condition: `2026.09 운영 이관 시 측정. 15개 테이블 ${n.baselineRows} 전수 재검증 통과, S3 파일 ${n.s3Match} 일치`,
+    label: '앱 API AWS → Linux 이관 (설계 담당)',
+    condition: `2026.09 운영 이관 시 측정. 설계는 본인, 구현과 실행은 팀원. 이관 전 기준선 15개 테이블 ${n.baselineRows}, 이관 뒤 테이블별 행 수 일치`,
   },
   {
     project: 'drphishing',
@@ -50,7 +49,7 @@ export const timeline = [
   { when: '2024.08', what: '아크링크 연구소 입사, 마케팅 업무' },
   { when: '2025.11 ~ 2026.01', what: '개발 업무 시작. 닥터피싱 앱 개발 · 출시(이후 계속 업데이트)' },
   { when: '2026.05 ~ 현재', what: 'DeepScan을 이어받아 출시 · 운영' },
-  { when: '2026.08 ~ 2026.09', what: '웹 플랫폼 AWS → Linux 서버 이관' },
+  { when: '2026.09', what: '닥터피싱 앱 API AWS → Linux 이관 설계 · 준비' },
   { when: '2026.10 ~ 2026.11', what: '닥터피싱 백엔드 DB 통합, 구독 검증' },
 ];
 

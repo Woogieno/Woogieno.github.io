@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 3
 title: 서버 이관
 summary: 닥터피싱 앱 API AWS → Linux
 period: '2026.09'

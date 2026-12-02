@@ -16,13 +16,27 @@ test('네 페이지가 모두 만들어진다', () => {
   for (const page of pages) assert.ok(existsSync(file(page)), page);
 });
 
-test('핵심 결과와 측정 조건이 요약과 상세에 함께 있다', () => {
+const cards = [
+  ['deepscan', '약 14분 → 3.5초', '기준 5건 측정'],
+  ['drphishing', 'Google Play 1만+', '테이블 11개'],
+  ['migration', '이관 설계 · 배포 준비', '구현과 실행은 팀원'],
+];
+
+test('상세에 핵심 결과와 측정 조건이 있다', () => {
   for (const [slug, value, condition] of results) {
-    for (const page of ['/', `/projects/${slug}/`]) {
-      assert.ok(read(page).includes(value), `${page} ${value}`);
-      assert.ok(read(page).includes(condition), `${page} ${condition}`);
-    }
+    const html = read(`/projects/${slug}/`);
+    assert.ok(html.includes(value) && html.includes(condition), slug);
   }
+});
+
+test('요약은 프로젝트 카드로 시작하고 카드마다 대표 결과와 조건이 있다', () => {
+  const html = read('/');
+  const at = cards.map(([slug]) => html.indexOf(`href="/projects/${slug}/"`));
+  assert.ok(at[0] > 0 && at[0] < at[1] && at[1] < at[2] && at[2] < html.indexOf('걸어온 길'), String(at));
+  for (const [slug, value, condition] of cards) {
+    assert.ok(html.includes(value) && html.includes(condition), slug);
+  }
+  assert.ok(!html.includes('83초') && !html.includes('11.5%'));
 });
 
 test('DeepScan 기여도는 두 구간을 함께 쓴다', () => {

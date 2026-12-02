@@ -19,7 +19,7 @@ export const site = {
   name: '김진욱',
   role: '데이터 · 백엔드 엔지니어',
   intro:
-    '기능이 약 20%만 구현된 DeepScan을 이어받아 출시했습니다. 검색을 빠르게 바꾼 뒤에는 재현율이 얼마나 떨어졌는지도 쟀습니다.',
+    '미완성 서비스를 이어받아 출시했고, 느린 곳을 측정해 고칩니다.',
   email: 'nass5858@gmail.com',
   github: 'https://github.com/Woogieno',
 };
@@ -42,6 +42,25 @@ export const results = [
     value: `테이블 ${n.tables}로 통합`,
     label: 'MongoDB → PostgreSQL',
     condition: `2026.10. 기존 ObjectId와 API 응답 형식 유지, ${n.files} 파일 변경`,
+  },
+];
+
+/** 요약 화면의 프로젝트 카드. 자세한 조건은 results에 둔다. */
+export const cards = [
+  {
+    project: 'deepscan',
+    value: `${n.matchBefore} → ${n.matchAfter}`,
+    note: `영상 대조 시간. 기준 5건 측정, 근사 검색(일반 기준 재현율 평균 ${n.recallNormal}), 과거 데이터 백필에 적용`,
+  },
+  {
+    project: 'drphishing',
+    value: 'Google Play 1만+',
+    note: `다운로드 기준. 앱 · 백엔드 1인 개발, 출시. MongoDB를 PostgreSQL 테이블 ${n.tables}로 통합. 웹(2인 팀)은 Nuxt 4로 전환`,
+  },
+  {
+    project: 'migration',
+    value: '이관 설계 · 배포 준비',
+    note: '앱 API를 AWS에서 Linux로 이관. 구현과 실행은 팀원',
   },
 ];
 

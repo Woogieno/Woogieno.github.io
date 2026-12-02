@@ -49,7 +49,9 @@ li { margin-bottom: 6px; }
 .projects > li { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .projects a { margin-right: 10px; font-size: 18px; font-weight: 700; }
 .projects span { color: var(--muted); font-size: 14px; }
-.projects p { margin: 4px 0 0; }
+.projects strong { display: block; margin-top: 8px; font: 700 19px/1.5 var(--mono); }
+.projects p { margin: 2px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.projects .stack { margin-top: 10px; }
 
 .stack { display: flex; flex-wrap: wrap; gap: 6px 8px; list-style: none; margin: 6px 0 0; padding: 0; }
 .stack .tech { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 3px 9px; border: 1px solid var(--line); border-radius: 4px; font: 13px/1.6 var(--mono); }

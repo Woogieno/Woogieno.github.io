@@ -11,6 +11,8 @@
 <li>cron 배치 4개를 Airflow로 이전하고 신규 DAG 2개를 추가했습니다(총 6개).</li>
 <li>정합성 규칙 6개를 15분마다 검사하고, 서비스 상태 약 35개 항목에 Prometheus · Slack · Telegram 경보를 붙였습니다.</li>
 <li>작업 대기열의 슬롯 낭비를 고쳤습니다.</li>
+<li>프레임마다 5번 하던 특징 추출을 1번으로 줄였습니다.</li>
+<li>DB를 특정 시점으로 되돌리는 백업(PITR)을 만들었습니다.</li>
 </ul>
 <h2 id="설계-결정과-감수한-것">설계 결정과 감수한 것</h2>
 <div class="scroll"><table>
@@ -37,6 +39,10 @@
 <p>그날 재시도를 소진한 작업이 반복 선택되어 슬롯을 차지했습니다. 한 번에 뽑는 상위 20건 중 17건이 이런 작업이었고, 1,862건은 선택되지 않고 쌓여 있었습니다(2026.07 실측). 고친 뒤에는 20건 모두 처리할 수 있는 작업이 뽑혔습니다.</p>
 <figure class="diagram"><div class="panels"><svg viewBox="0 0 360 178" role="img" aria-label="전: 20건 중 17건 낭비. 재시도를 다 쓴 작업이 다시 뽑혀 슬롯을 차지하고 다른 작업은 선택되지 않는다"><text x="0" y="16" class="h">전: 20건 중 17건 낭비</text><rect x="0" y="32" width="170" height="38" rx="6" class="box hot"/><text x="85.0" y="56" class="t" text-anchor="middle">오늘 재시도 소진 작업</text><rect x="190" y="32" width="170" height="58" rx="6" class="box dim"/><text x="275.0" y="56" class="t" text-anchor="middle">선택되지 않는 작업</text><text x="275.0" y="76" class="s" text-anchor="middle">1,862건</text><path d="M70 72L70 114" class="line"/><polygon points="70,114 73.0,107.7 67.0,107.7" class="head"/><path d="M100 114L100 72" class="line"/><polygon points="100,72 97.0,78.3 103.0,78.3" class="head"/><text x="112" y="98" class="s" text-anchor="start">계속 다시 뽑힘</text><rect x="0" y="116" width="360" height="58" rx="6" class="box hot"/><text x="180.0" y="140" class="t" text-anchor="middle">작업 슬롯</text><text x="180.0" y="160" class="s" text-anchor="middle">20건 중 17건이 헛돎</text></svg><svg viewBox="0 0 360 178" role="img" aria-label="후: 20건 모두 처리 가능. 그날 재시도를 다 쓴 작업은 뽑지 않고 기다리던 작업이 슬롯에 들어간다"><text x="0" y="16" class="h">후: 20건 모두 처리 가능</text><rect x="0" y="32" width="170" height="58" rx="6" class="box dim"/><text x="85.0" y="56" class="t" text-anchor="middle">오늘 재시도 소진 작업</text><text x="85.0" y="76" class="s" text-anchor="middle">그날은 뽑지 않음</text><rect x="190" y="32" width="170" height="38" rx="6" class="box"/><text x="275.0" y="56" class="t" text-anchor="middle">기다리던 작업</text><path d="M275 72L275 114" class="line"/><polygon points="275,114 278.0,107.7 272.0,107.7" class="head"/><rect x="0" y="116" width="360" height="58" rx="6" class="box"/><text x="180.0" y="140" class="t" text-anchor="middle">작업 슬롯</text><text x="180.0" y="160" class="s" text-anchor="middle">20건 모두 처리 가능</text></svg></div></figure>
 
+<h3 id="프레임-특징-생성-172ms--61ms">프레임 특징 생성 172ms → 61ms</h3>
+<p>같은 특징 추출을 프레임마다 5번 하던 구조를 1번만 하고 결과를 넘기도록 바꿨습니다. 운영 프레임 5장을 5회씩 잰 중앙값이 172ms에서 61ms로 줄었고(2026.06), 바꾸기 전후의 시그니처 26종은 모두 같았습니다.</p>
+<h3 id="특정-시점-복구pitr">특정 시점 복구(PITR)</h3>
+<p>잘못 실행한 UPDATE나 DELETE를 되돌리려고 WAL 연속 수신과 주간 기준 백업을 붙였습니다(2026.10). DB 설정을 바꾸거나 재시작하지 않습니다. 같은 절차로 복원을 연습해 기동까지 약 30분 걸렸고, 되돌린 시점 이전의 콘텐츠 건수가 운영과 같았습니다. 되돌릴 수 있는 범위는 7~14일이며, 서버를 잃은 경우의 복구 절차는 아닙니다.</p>
 <h2 id="재현율-측정과-한계">재현율 측정과 한계</h2>
 <p>인덱스를 적용한 뒤 재현율을 쟀습니다(2026.11, 읽기 전용 복제본, 수집 프레임 4,510만 행 대상 전수 비교). 설정은 m 16, ef_construction 64, ef_search 1000, 후보 상한 1000개이고 해밍 거리 6비트 이하를 일치로 봅니다.</p>
 <div class="scroll"><table>

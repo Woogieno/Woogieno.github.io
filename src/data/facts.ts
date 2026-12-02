@@ -1,0 +1,70 @@
+/** 여러 화면에 나오는 수치. Markdown 본문에서는 {{이름}}으로 가져다 쓴다. */
+export const numbers = {
+  matchBefore: '약 14분',
+  matchAfter: '3.5초',
+  frameRows: '약 2,710만 행',
+  frameSize: '인덱스 포함 48GB',
+  recallNormal: '97.7%',
+  recallCapped: '11.5%',
+  recallAll: '93.6%',
+  downtime: '약 83초',
+  baselineRows: '31,619행',
+  s3Match: '620/620',
+  tables: '11개',
+  files: '68개',
+};
+
+const n = numbers;
+
+export const site = {
+  name: '김진욱',
+  role: '데이터 · 백엔드 엔지니어',
+  intro:
+    '미완성 서비스를 이어받아 출시까지 완성하고, 운영 중인 DB와 파이프라인의 병목을 측정해 변경 전후 수치로 검증하며 개선합니다.',
+  email: 'nass5858@gmail.com',
+  github: 'https://github.com/Woogieno',
+};
+
+export const results = [
+  {
+    project: 'deepscan',
+    value: `${n.matchBefore} → ${n.matchAfter}`,
+    label: '기준 영상 1건 대조 (pgvector HNSW)',
+    condition: `기준 5건 측정. 당시 프레임 해시 ${n.frameRows}, ${n.frameSize}. 근사 검색이며 재현율은 일반 기준 평균 ${n.recallNormal}, 후보 상한에 걸린 60개는 중앙값 ${n.recallCapped}. 과거 데이터 백필에만 적용`,
+  },
+  {
+    project: 'migration',
+    value: `앱 API 중단 ${n.downtime}`,
+    label: 'AWS → Linux 서버 이관',
+    condition: `2026.09 운영 이관 시 측정. 15개 테이블 ${n.baselineRows} 전수 재검증 통과, S3 파일 ${n.s3Match} 일치`,
+  },
+  {
+    project: 'drphishing',
+    value: `테이블 ${n.tables}로 통합`,
+    label: 'MongoDB → PostgreSQL',
+    condition: `2026.08. 기존 ObjectId와 API 응답 형식 유지, ${n.files} 파일 전환`,
+  },
+];
+
+export const timeline = [
+  { when: '2024.08', what: '아크링크 연구소 입사, 마케팅 업무' },
+  { when: '2025.11 ~ 2026.01', what: '개발 업무 시작. 닥터피싱 앱 개발 · 출시(이후 계속 업데이트)' },
+  { when: '2026.05 ~ 현재', what: 'DeepScan을 이어받아 출시 · 운영' },
+  { when: '2026.08', what: '닥터피싱 백엔드 DB 통합, 구독 검증' },
+  { when: '2026.08 ~ 2026.09', what: '웹 플랫폼 AWS → Linux 서버 이관' },
+];
+
+export const contributions = [
+  {
+    project: 'deepscan',
+    name: 'DeepScan',
+    commits: '1,651 / 2,129 (77.5%)',
+    lines: '82.4%',
+    note: '2026.05 이후 구간. 이전 약 1,400커밋은 팀원이 만든 기반이고, 전체 기간으로는 46.5%',
+  },
+  { project: 'drphishing', name: '닥터피싱 앱', commits: '300 / 318 (94.3%)', lines: '99.7%', note: '' },
+  { project: 'drphishing', name: '닥터피싱 웹', commits: '217 / 348 (62.4%)', lines: '89.0%', note: '' },
+];
+
+export const contributionBasis =
+  '팀 저장소(비공개) 커밋 작성자 기준. merge 커밋 · 락파일 · 빌드 산출물 · 이미지 제외. 커밋과 줄 수는 작업량의 근사치이며 중요도를 뜻하지 않습니다.';

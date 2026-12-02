@@ -1,0 +1,36 @@
+# 개인 취업 서류 (이력서·자소서·경력기술서 등) — 커밋 금지
+private/
+.hiring-panel/
+
+*이력서*
+*자소서*
+*자기소개서*
+*경력기술서*
+*채용공고*
+*첨삭*
+*resume*
+*Resume*
+*RESUME*
+*cover-letter*
+*cover_letter*
+*CoverLetter*
+*cv.*
+*CV.*
+
+# 서류 원본 포맷
+*.docx
+*.doc
+*.hwp
+*.hwpx
+*.pdf
+
+# OS
+.DS_Store
+
+# 브레인스토밍 시안
+.superpowers/
+
+# 사이트 빌드
+node_modules/
+dist/
+.astro/

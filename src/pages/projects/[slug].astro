@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { contributionBasis, contributions, numbers, results, site } from '../../data/facts';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: all[(i + 1) % all.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { title, summary, period, team, role, stack, link } = project.data;
+const result = results.find((r) => r.project === project.id);
+const mine = contributions.filter((c) => c.project === project.id);
+
+const html = (project.rendered?.html ?? '')
+  .replace(/\{\{(\w+)\}\}/g, (_, key: string) => {
+    if (!(key in numbers)) throw new Error(`${project.id}: 알 수 없는 수치 ${key}`);
+    return numbers[key as keyof typeof numbers];
+  })
+  .replaceAll('<table>', '<div class="scroll"><table>')
+  .replaceAll('</table>', '</table></div>');
+---
+
+<Base title={`${title} · ${site.name}`} description={summary}>
+  <p class="tag">{summary}</p>
+  <h1>{title}</h1>
+  <dl class="pairs">
+    <dt>기간</dt><dd>{period}</dd>
+    <dt>팀</dt><dd>{team}</dd>
+    <dt>역할</dt><dd>{role}</dd>
+    <dt>기술</dt><dd>{stack}</dd>
+    {link && (<><dt>서비스</dt><dd><a href={link}>{link.replace('https://', '')}</a></dd></>)}
+  </dl>
+
+  {
+    result && (
+      <ul class="results">
+        <li>
+          <strong>{result.value}</strong>
+          <div>{result.label}<p>{result.condition}</p></div>
+        </li>
+      </ul>
+    )
+  }
+
+  <article set:html={html} />
+
+  {
+    mine.length > 0 && (
+      <>
+        <h2>기여도 (Git 기록 기준)</h2>
+        <ul>{mine.map((c) => (<li>{c.name}: 커밋 {c.commits}, 추가한 줄 {c.lines}{c.note && `. ${c.note}`}</li>))}</ul>
+        <p class="note">{contributionBasis}</p>
+      </>
+    )
+  }
+
+  <p class="next"><a href={`/projects/${next.id}/`}>다음: {next.data.title}</a></p>
+</Base>

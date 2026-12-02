@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import { site } from '../data/facts';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="bar">
+      <a href="/">{site.name}</a>
+      <nav>
+        <a href="/#projects">프로젝트</a>
+        <a href="/#how">일하는 방식</a>
+        <a href={site.github}>GitHub</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer id="contact" class="bar">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={site.github}>{site.github.replace('https://', '')}</a>
+    </footer>
+  </body>
+</html>
